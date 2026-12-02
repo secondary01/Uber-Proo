@@ -229,9 +229,6 @@ def persist_uber_record(category: str, key: str, record: dict) -> dict:
 # 1. CHANNEL CONFIG, ACCESS LOCKS, ADMIN, MAINTENANCE & BUTTON COLORS
 # =====================================================================
 
-SUPPORT_BOT_USERNAME = "gbx_support_bot"
-SUPPORT_BOT_URL = f"https://t.me/{SUPPORT_BOT_USERNAME}"
-
 _raw_admins = os.getenv("ADMIN_USER_IDS", "").strip()
 ADMIN_USER_IDS: set[int] = {
     int(x.strip()) for x in _raw_admins.split(",") if x.strip().isdigit()
@@ -244,7 +241,6 @@ FEATURE_UNLOCK_FLAGS = {
     "create_account": True,
     "my_account": True,
     "wallet": False,
-    "customer_support": True,
     "mini_web": True,
 }
 
@@ -475,10 +471,6 @@ def build_post_verification_reply_keyboard() -> ReplyKeyboardMarkup:
         "Wallet" if FEATURE_UNLOCK_FLAGS.get("wallet") else "Wallet [Locked]",
         color="light_blue" if FEATURE_UNLOCK_FLAGS.get("wallet") else "red",
     )
-    btn_support = make_reply_button(
-        "Customer Support",
-        color="green",
-    )
     btn_mini_web = make_reply_button(
         "Mini Web" if FEATURE_UNLOCK_FLAGS.get("mini_web") else "Mini Web [Locked]",
         color="light_blue" if FEATURE_UNLOCK_FLAGS.get("mini_web") else "red",
@@ -487,25 +479,11 @@ def build_post_verification_reply_keyboard() -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         keyboard=[
             [btn_create, btn_my_acc],
-            [btn_wallet, btn_support],
+            [btn_wallet],
             [btn_mini_web],
         ],
         resize_keyboard=True,
         is_persistent=True,
-    )
-
-
-def build_customer_support_inline_keyboard() -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(
-        [
-            [
-                make_inline_button(
-                    text="Open @gbx_support_bot",
-                    color="green",
-                    url=SUPPORT_BOT_URL,
-                )
-            ]
-        ]
     )
 
 
@@ -1233,27 +1211,6 @@ async def handle_private_messages(update: Update, context: ContextTypes.DEFAULT_
             ),
             parse_mode="HTML",
             reply_markup=build_mini_web_launch_keyboard(),
-        )
-        return
-
-    if normalized == "customer support":
-        if not FEATURE_UNLOCK_FLAGS.get("customer_support", True):
-            await msg.reply_text(
-                text="<b>Customer Support</b> is currently locked.",
-                parse_mode="HTML",
-                reply_markup=build_post_verification_reply_keyboard(),
-            )
-            return
-
-        await msg.reply_text(
-            text=(
-                "<b>Customer Support</b>\n\n"
-                f"For assistance, reach our support team directly:\n"
-                f"<a href=\"{SUPPORT_BOT_URL}\">@{SUPPORT_BOT_USERNAME}</a>"
-            ),
-            parse_mode="HTML",
-            disable_web_page_preview=True,
-            reply_markup=build_customer_support_inline_keyboard(),
         )
         return
 

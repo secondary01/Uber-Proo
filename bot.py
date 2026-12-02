@@ -3664,35 +3664,71 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root[data-theme="dark"] {
-      --bg: #0b1020;
-      --card: #131b33;
-      --card-2: #1a2444;
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
-      --border: #26335c;
-      --accent: #3b82f6;
-      --success: #16a34a;
-      --danger: #dc2626;
+      --bg: #000000;
+      --card: #141414;
+      --card-2: #1e1e1e;
+      --field: #1e1e1e;
+      --text: #ffffff;
+      --muted: #9d9d9d;
+      --faint: #6f6f6f;
+      --border: #262626;
+      --accent: #06c167;
+      --accent-soft: rgba(6, 193, 103, 0.14);
+      --accent-ink: #03170b;
+      --success: #06c167;
+      --danger: #ff5a5f;
+      --amber: #f5a623;
+      --blue: #5b9dff;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --topbar-bg: rgba(0, 0, 0, 0.72);
+      --nav-bg: rgba(22, 22, 22, 0.85);
+      --glow: rgba(6, 193, 103, 0.16);
     }
     :root[data-theme="light"] {
-      --bg: #f4f7fc;
+      --bg: #f2f2f0;
       --card: #ffffff;
-      --card-2: #eef3fb;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #dbe3f0;
-      --accent: #2563eb;
-      --success: #15803d;
-      --danger: #b91c1c;
+      --card-2: #f4f4f2;
+      --field: #f4f4f2;
+      --text: #0a0a0a;
+      --muted: #6e6e6e;
+      --faint: #9a9a9a;
+      --border: #e7e7e4;
+      --accent: #06a94e;
+      --accent-soft: rgba(6, 169, 78, 0.12);
+      --accent-ink: #ffffff;
+      --success: #06a94e;
+      --danger: #e5484d;
+      --amber: #b7791f;
+      --blue: #2563eb;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+      --topbar-bg: rgba(255, 255, 255, 0.82);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --glow: rgba(6, 169, 78, 0.10);
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      padding: 0 0 82px 0;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
+      padding: 0 0 118px 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
       background: var(--bg);
+      background-image: radial-gradient(130% 42% at 50% -12%, var(--glow), transparent 62%);
+      background-repeat: no-repeat;
       color: var(--text);
+      -webkit-font-smoothing: antialiased;
     }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    section { animation: fadeUp 0.35s ease both; }
+    section:nth-of-type(2) { animation-delay: 0.05s; }
+
+    /* ---------- Top bar ---------- */
     .topbar {
       position: sticky;
       top: 0;
@@ -3700,156 +3736,422 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 12px 14px;
-      background: var(--card);
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--topbar-bg);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.2px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 14px var(--accent-soft);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .brand-name span { color: var(--accent); }
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
     .pill {
-      padding: 5px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
-      max-width: 140px;
+      max-width: 150px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .pill::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .icon-btn {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    /* ---------- Buttons ---------- */
     .btn {
       border: none;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff;
       cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-blue {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .btn-blue { background: var(--accent); }
-    .btn-green { background: var(--success); }
-    .btn-red { background: var(--danger); }
+    .btn-green { background: var(--accent); color: var(--accent-ink); }
+    .btn-red { background: var(--danger); color: #fff; }
     .btn-ghost {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .container { padding: 14px; }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+      box-shadow: 0 8px 22px var(--accent-soft);
+      margin-top: 6px;
+    }
+
+    /* ---------- Layout & cards ---------- */
+    .container {
+      padding: 18px 16px 8px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
-    .title { font-size: 15px; font-weight: 700; margin: 0 0 8px 0; }
-    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .hero {
+      background:
+        linear-gradient(160deg, var(--accent-soft), transparent 55%),
+        var(--card);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      margin: 0 0 6px 0;
+    }
+    .title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; margin: 0 0 10px 0; }
+    .muted { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
     .acc-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 10px;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      margin-top: 8px;
+      margin-top: 10px;
+      transition: border-color 0.15s ease;
     }
-    .subtabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .acc-name { font-weight: 700; font-size: 14.5px; letter-spacing: -0.1px; }
+    .avatar {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .avatar-dim {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .avatar-lg { width: 64px; height: 64px; font-size: 24px; }
+
+    /* ---------- Route inputs ---------- */
+    .route { margin-top: 16px; }
+    .route-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .route-dot {
+      flex: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .route-dot.drop {
+      border-radius: 3px;
+      background: var(--text);
+      box-shadow: none;
+    }
+    .route-line {
+      width: 2px;
+      height: 14px;
+      margin-left: 5px;
+      background: var(--border);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--field);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      margin: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input::placeholder { color: var(--faint); }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin: 14px 0 6px 2px;
+    }
+    .field-label:first-child { margin-top: 0; }
+
+    /* ---------- Ride rows & chips ---------- */
+    .ride-route {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.1px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-pick { background: var(--accent); }
+    .dot-drop { background: var(--text); border-radius: 2px; }
+    .route-arrow { color: var(--faint); font-weight: 700; }
+    .ride-meta { margin-top: 4px; font-size: 12.5px; }
+    .chip {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .chip-done { background: var(--accent-soft); color: var(--accent); }
+    .chip-pending { background: rgba(245, 166, 35, 0.14); color: var(--amber); }
+    .chip-progress { background: rgba(91, 157, 255, 0.14); color: var(--blue); }
+    .chip-cancel { background: rgba(255, 90, 95, 0.14); color: var(--danger); }
+    .empty {
+      text-align: center;
+      padding: 28px 14px 22px;
+      color: var(--muted);
+    }
+    .empty svg { width: 52px; height: 52px; margin-bottom: 10px; opacity: 0.65; }
+    .empty-title { font-weight: 800; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+    /* ---------- Segmented subtabs ---------- */
+    .subtabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 14px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
     .subtab-btn {
       flex: 1;
-      padding: 9px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+      padding: 10px 8px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-weight: 700;
       font-size: 13px;
+      font-family: inherit;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
     .subtab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
+
+    /* ---------- Modal ---------- */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       z-index: 40;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open .modal-card { animation: popIn 0.22s ease both; }
+    .modal-card { width: 100%; max-width: 420px; margin-bottom: 8px; }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 6px 0 16px;
+    }
+    .profile-name { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 2px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .kv span { color: var(--muted); }
+    .kv strong { font-weight: 700; text-align: right; word-break: break-all; }
+    .wallet-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .balance-big { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin-top: 2px; }
+
+    /* ---------- Bottom nav ---------- */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
       z-index: 30;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 8px 10px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
+      gap: 4px;
+      padding: 6px;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      max-width: 560px;
+      margin: 0 auto;
     }
     .nav-btn {
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
+      padding: 9px 4px 8px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 11.5px;
+      font-family: inherit;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
-    .nav-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .nav-btn:active { transform: scale(0.95); }
+    .nav-btn svg { width: 20px; height: 20px; }
+    .nav-btn.active { background: var(--accent); color: var(--accent-ink); }
     .hidden { display: none; }
-    input {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      margin-top: 6px;
-      margin-bottom: 8px;
-    }
-    .wallet-box {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">GBX Uber Pro</div>
+    <div class="brand">
+      <span class="brand-mark">U</span>
+      <span class="brand-name">GBX <span>Uber Pro</span></span>
+    </div>
     <div class="top-controls">
       <span id="topAccountBadge" class="pill">No Account</span>
-      <button id="themeToggleBtn" class="btn btn-ghost" onclick="toggleTheme()">Day / Night</button>
+      <button id="themeToggleBtn" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </button>
       <button id="uberProfileBtn" class="btn btn-blue" onclick="openUberProfile()" disabled>Profile</button>
     </div>
   </div>
@@ -3857,13 +4159,29 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
   <div class="container">
     <!-- TAB 1: UBER -->
     <section id="tab-uber">
-      <div class="card">
-        <div class="title">Uber Ride Workspace</div>
+      <div class="card hero">
+        <div class="eyebrow">GBX &middot; Uber Pro</div>
+        <div class="hero-title">Uber Ride Workspace</div>
         <div class="muted">Active Account: <strong id="uberActiveAccountText">No Account</strong></div>
-        <input id="pickupInput" type="text" placeholder="Pickup location" />
-        <input id="dropInput" type="text" placeholder="Drop location" />
-        <button class="btn btn-green" onclick="saveRideDraft()">Sync Ride State with Bot</button>
-        <div id="rideActionResult" class="muted" style="margin-top: 8px;"></div>
+        <div class="route">
+          <div class="field-label">Pickup</div>
+          <div class="route-row">
+            <span class="route-dot pick"></span>
+            <input id="pickupInput" type="text" placeholder="Pickup location" autocomplete="off" />
+          </div>
+          <div class="route-line"></div>
+          <div class="field-label">Drop-off</div>
+          <div class="route-row">
+            <span class="route-dot drop"></span>
+            <input id="dropInput" type="text" placeholder="Drop location" autocomplete="off" />
+          </div>
+        </div>
+        <button id="saveRideDraft" class="btn btn-primary" onclick="saveRideDraft()">Sync Ride State with Bot</button>
+        <div id="rideActionResult" class="muted" style="margin-top: 10px;"></div>
+      </div>
+      <div class="card">
+        <div class="title">How it works</div>
+        <div class="muted">Set your pickup &amp; drop, sync with the bot, and your ride draft is saved to Firebase under <strong>uber/</strong>. Switch between saved Uber accounts anytime from the Account tab.</div>
       </div>
     </section>
 
@@ -3894,7 +4212,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
 
   <!-- UBER ACCOUNT PROFILE MODAL -->
   <div id="uberProfileModal" class="modal-backdrop" onclick="closeUberProfile(event)">
-    <div class="card" style="width: 100%; max-width: 420px;" onclick="event.stopPropagation()">
+    <div class="card modal-card" onclick="event.stopPropagation()">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div class="title" style="margin: 0;">Uber Account Profile</div>
         <button class="btn btn-red" onclick="closeUberProfile()">Close</button>
@@ -3904,9 +4222,18 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
   </div>
 
   <nav class="bottom-nav">
-    <button id="nav-uber" class="nav-btn active" onclick="switchTab('uber')">Uber</button>
-    <button id="nav-ride" class="nav-btn" onclick="switchTab('ride')">My Ride</button>
-    <button id="nav-account" class="nav-btn" onclick="switchTab('account')">Account</button>
+    <button id="nav-uber" class="nav-btn active" onclick="switchTab('uber')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+      Uber
+    </button>
+    <button id="nav-ride" class="nav-btn" onclick="switchTab('ride')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      My Ride
+    </button>
+    <button id="nav-account" class="nav-btn" onclick="switchTab('account')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      Account
+    </button>
   </nav>
 
   <script>
@@ -3966,18 +4293,39 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       renderRides();
     }
 
+    function initialsOf(name) {
+      const parts = String(name || "").trim().split(" ").filter(Boolean);
+      const ini = (parts[0] ? parts[0][0] : "") + (parts[1] ? parts[1][0] : "");
+      return (ini || "U").toUpperCase();
+    }
+
+    function statusChip(status) {
+      const label = status || "Pending";
+      const s = String(label).toLowerCase();
+      const cls = s.indexOf("complet") !== -1 || s.indexOf("done") !== -1 ? "chip-done"
+        : s.indexOf("cancel") !== -1 ? "chip-cancel"
+        : s.indexOf("progress") !== -1 || s.indexOf("ongoing") !== -1 || s.indexOf("arriv") !== -1 || s.indexOf("schedul") !== -1 || s.indexOf("trip") !== -1 ? "chip-progress"
+        : "chip-pending";
+      return '<span class="chip ' + cls + '">' + label + "</span>";
+    }
+
     function openUberProfile() {
       const acc = APP_STATE.selected_account;
       if (!acc) return;
       const fullName = ((acc.first_name || "") + " " + (acc.last_name || "")).trim() || acc.account_name || "Uber User";
       const balance = acc.wallet_balance || "₹0.00";
       document.getElementById("uberProfileBody").innerHTML = `
-        <div><strong>Name:</strong> ${fullName}</div>
-        <div style="margin-top: 6px;"><strong>Email:</strong> ${acc.email || "-"}</div>
-        <div style="margin-top: 6px;"><strong>Account ID:</strong> ${acc.account_id || "-"}</div>
+        <div class="profile-head">
+          <div class="avatar avatar-lg">${initialsOf(fullName)}</div>
+          <div>
+            <div class="profile-name">${fullName}</div>
+            <div class="muted">${acc.email || "-"}</div>
+          </div>
+        </div>
+        <div class="kv"><span>Account ID</span><strong>${acc.account_id || "-"}</strong></div>
         <div class="wallet-box">
-          <div><strong>Wallet</strong></div>
-          <div style="margin-top: 4px;">Balance: <strong>${balance}</strong></div>
+          <div class="muted">Wallet balance</div>
+          <div class="balance-big">${balance}</div>
         </div>
       `;
       document.getElementById("uberProfileModal").classList.add("open");
@@ -4008,17 +4356,17 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     function renderAccountTab() {
       const u = APP_STATE.telegram_user || {};
       document.getElementById("tgProfileBox").innerHTML = `
-        <div><strong>User ID:</strong> ${u.id || "-"}</div>
-        <div><strong>Username:</strong> ${u.username ? "@" + u.username : "-"}</div>
-        <div><strong>First Name:</strong> ${u.first_name || "-"}</div>
-        <div><strong>Last Name:</strong> ${u.last_name || "-"}</div>
-        <div><strong>Language:</strong> ${u.language_code || "-"}</div>
+        <div class="kv"><span>User ID</span><strong>${u.id || "-"}</strong></div>
+        <div class="kv"><span>Username</span><strong>${u.username ? "@" + u.username : "-"}</strong></div>
+        <div class="kv"><span>First Name</span><strong>${u.first_name || "-"}</strong></div>
+        <div class="kv"><span>Last Name</span><strong>${u.last_name || "-"}</strong></div>
+        <div class="kv"><span>Language</span><strong>${u.language_code || "-"}</strong></div>
       `;
 
       const list = APP_STATE.active_accounts || [];
       const box = document.getElementById("yourAccountsBox");
       if (!list.length) {
-        box.innerHTML = "<div class='muted'>No Account</div>";
+        box.innerHTML = "<div class='empty'><div class='empty-title'>No Account</div><div class='muted'>No Uber account is connected yet. Create one from the bot to see it here.</div></div>";
         return;
       }
 
@@ -4029,8 +4377,9 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
           const name = acc.account_name || acc.email || acc.account_id;
           return `
             <div class="acc-item">
-              <div>
-                <div><strong>${name}</strong></div>
+              <div class="avatar ${isCurrent ? "" : "avatar-dim"}">${initialsOf(name)}</div>
+              <div style="flex: 1; min-width: 0;">
+                <div class="acc-name">${name}</div>
                 <div class="muted">${acc.email || ""}</div>
               </div>
               <button class="btn ${isCurrent ? "btn-green" : "btn-blue"}" onclick="selectAccount('${acc.account_id}')">
@@ -4049,7 +4398,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
 
       if (currentRideSubtab === "this") {
         if (!selAcc) {
-          box.innerHTML = "<div class='title'>This Account</div><div class='muted'>No Account connected.</div>";
+          box.innerHTML = "<div class='title'>This Account</div><div class='empty'><div class='empty-title'>No Account connected.</div><div class='muted'>Connect an Uber account from the bot first.</div></div>";
           return;
         }
         const filtered = allRides.filter((r) => r.account_id === selAcc.account_id);
@@ -4061,16 +4410,16 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
                   .map(
                     (r) => `
                   <div class="acc-item">
-                    <div>
-                      <div><strong>Ride:</strong> ${r.ride_id || "-"}</div>
-                      <div class="muted">Pickup: ${r.pickup || "-"} → Drop: ${r.drop || "-"}</div>
-                      <div class="muted">Status: ${r.status || "Pending"}</div>
+                    <div style="flex: 1; min-width: 0;">
+                      <div class="ride-route"><span class="dot dot-pick"></span><span>${r.pickup || "-"}</span><span class="route-arrow">&rarr;</span><span class="dot dot-drop"></span><span>${r.drop || "-"}</span></div>
+                      <div class="muted ride-meta">Ride ${r.ride_id || "-"}</div>
                     </div>
+                    ${statusChip(r.status)}
                   </div>
                 `
                   )
                   .join("")
-              : "<div class='muted'>No ride activity for this connected account yet.</div>"
+              : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No ride activity for this connected account yet.</div></div>"
           }
         `;
       } else {
@@ -4082,17 +4431,16 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
                   .map(
                     (r) => `
                   <div class="acc-item">
-                    <div>
-                      <div><strong>Ride:</strong> ${r.ride_id || "-"}</div>
-                      <div class="muted">Account: ${r.account_id || "-"} | Email: ${r.email || "-"}</div>
-                      <div class="muted">Pickup: ${r.pickup || "-"} → Drop: ${r.drop || "-"}</div>
-                      <div class="muted">Status: ${r.status || "Pending"}</div>
+                    <div style="flex: 1; min-width: 0;">
+                      <div class="ride-route"><span class="dot dot-pick"></span><span>${r.pickup || "-"}</span><span class="route-arrow">&rarr;</span><span class="dot dot-drop"></span><span>${r.drop || "-"}</span></div>
+                      <div class="muted ride-meta">Ride ${r.ride_id || "-"} &middot; ${r.account_id || "-"}${r.email ? " &middot; " + r.email : ""}</div>
                     </div>
+                    ${statusChip(r.status)}
                   </div>
                 `
                   )
                   .join("")
-              : "<div class='muted'>No rides recorded across accounts yet.</div>"
+              : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No rides recorded across accounts yet.</div></div>"
           }
         `;
       }

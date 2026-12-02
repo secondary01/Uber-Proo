@@ -4187,6 +4187,15 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     }
     .kv span { color: var(--muted); }
     .kv strong { font-weight: 700; text-align: right; word-break: break-all; }
+    .wallet-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .balance-big { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin-top: 2px; }
 
     /* ---------- Bottom nav ---------- */
     .bottom-nav {
@@ -4330,11 +4339,11 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     <!-- TAB 3: ACCOUNT -->
     <section id="tab-account" class="hidden">
       <div class="card">
-        <div class="title">Your profile</div>
+        <div class="title">Telegram Profile</div>
         <div id="tgProfileBox" class="muted">Loading profile...</div>
       </div>
       <div class="card">
-        <div class="title">Your accounts</div>
+        <div class="title">Your Account</div>
         <div id="yourAccountsBox" class="muted">Loading saved accounts...</div>
       </div>
     </section>
@@ -4344,7 +4353,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
   <div id="uberProfileModal" class="modal-backdrop" onclick="closeUberProfile(event)">
     <div class="card modal-card" onclick="event.stopPropagation()">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div class="title" style="margin: 0;">Account</div>
+        <div class="title" style="margin: 0;">Uber Account Profile</div>
         <button class="btn btn-red" onclick="closeUberProfile()">Close</button>
       </div>
       <div id="uberProfileBody" class="muted" style="margin-top: 10px;"></div>
@@ -4441,20 +4450,6 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       return (ini || "U").toUpperCase();
     }
 
-    function displayNameOf(acc) {
-      const a = acc || {};
-      const person = ((a.first_name || "") + " " + (a.last_name || "")).trim();
-      if (person) return person;
-      const name = String(a.account_name || "");
-      if (name && name.indexOf(String.fromCharCode(64)) === -1) return name;
-      return "Uber Account";
-    }
-
-    function maskedLabelOf(acc) {
-      const id = String((acc && acc.account_id) || "");
-      return id.length >= 4 ? "•••• " + id.slice(-4) : "••••";
-    }
-
     function statusKey(status) {
       const s = String(status || "").toLowerCase();
       if (s.indexOf("complet") !== -1 || s.indexOf("done") !== -1) return "completed";
@@ -4505,16 +4500,21 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     function openUberProfile() {
       const acc = APP_STATE.selected_account;
       if (!acc) return;
-      const name = displayNameOf(acc);
+      const fullName = ((acc.first_name || "") + " " + (acc.last_name || "")).trim() || acc.account_name || "Uber User";
+      const balance = acc.wallet_balance || "₹0.00";
       document.getElementById("uberProfileBody").innerHTML = `
         <div class="profile-head">
-          <div class="avatar avatar-lg">${initialsOf(name)}</div>
+          <div class="avatar avatar-lg">${initialsOf(fullName)}</div>
           <div>
-            <div class="profile-name">${name}</div>
-            <div class="muted">${maskedLabelOf(acc)}</div>
+            <div class="profile-name">${fullName}</div>
+            <div class="muted">${acc.email || "-"}</div>
           </div>
         </div>
-        <div class="kv"><span>Status</span><strong>Active</strong></div>
+        <div class="kv"><span>Account ID</span><strong>${acc.account_id || "-"}</strong></div>
+        <div class="wallet-box">
+          <div class="muted">Wallet balance</div>
+          <div class="balance-big">${balance}</div>
+        </div>
       `;
       document.getElementById("uberProfileModal").classList.add("open");
     }
@@ -4530,7 +4530,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       const activeText = document.getElementById("uberActiveAccountText");
 
       if (acc) {
-        const label = displayNameOf(acc);
+        const label = acc.account_name || acc.email || acc.account_id;
         badge.textContent = label;
         activeText.textContent = label;
         profileBtn.disabled = false;
@@ -4543,15 +4543,12 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
 
     function renderAccountTab() {
       const u = APP_STATE.telegram_user || {};
-      const name = ((u.first_name || "") + " " + (u.last_name || "")).trim() || "Telegram User";
       document.getElementById("tgProfileBox").innerHTML = `
-        <div class="profile-head" style="margin: 0;">
-          <div class="avatar avatar-lg">${initialsOf(name)}</div>
-          <div>
-            <div class="profile-name">${name}</div>
-            <div class="muted">Signed in with Telegram</div>
-          </div>
-        </div>
+        <div class="kv"><span>User ID</span><strong>${u.id || "-"}</strong></div>
+        <div class="kv"><span>Username</span><strong>${u.username ? "@" + u.username : "-"}</strong></div>
+        <div class="kv"><span>First Name</span><strong>${u.first_name || "-"}</strong></div>
+        <div class="kv"><span>Last Name</span><strong>${u.last_name || "-"}</strong></div>
+        <div class="kv"><span>Language</span><strong>${u.language_code || "-"}</strong></div>
       `;
 
       const list = APP_STATE.active_accounts || [];
@@ -4565,13 +4562,13 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       box.innerHTML = list
         .map((acc) => {
           const isCurrent = acc.account_id === selId;
-          const name = displayNameOf(acc);
+          const name = acc.account_name || acc.email || acc.account_id;
           return `
             <div class="acc-item">
               <div class="avatar ${isCurrent ? "" : "avatar-dim"}">${initialsOf(name)}</div>
               <div style="flex: 1; min-width: 0;">
                 <div class="acc-name">${name}</div>
-                <div class="muted">${maskedLabelOf(acc)}</div>
+                <div class="muted">${acc.email || ""}</div>
               </div>
               <button class="btn ${isCurrent ? "btn-gold" : "btn-blue"}" onclick="selectAccount('${acc.account_id}')">
                 ${isCurrent ? "Active" : "Switch"}
@@ -4582,12 +4579,15 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
         .join("");
     }
 
-    function rideRow(r) {
+    function rideRow(r, withAccount) {
+      const meta = withAccount
+        ? `Ride ${r.ride_id || "-"} &middot; ${r.account_id || "-"}${r.email ? " &middot; " + r.email : ""}`
+        : `Ride ${r.ride_id || "-"}`;
       return `
         <div class="acc-item">
           <div style="flex: 1; min-width: 0;">
             <div class="ride-route"><span class="dot dot-pick"></span><span>${r.pickup || "-"}</span><span class="route-arrow">&rarr;</span><span class="dot dot-drop"></span><span>${r.drop || "-"}</span></div>
-            <div class="muted ride-meta">Ride ${r.ride_id || "-"}</div>
+            <div class="muted ride-meta">${meta}</div>
           </div>
           ${statusChip(r.status)}
         </div>
@@ -4618,10 +4618,10 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
         const mine = allRides.filter((r) => r.account_id === selAcc.account_id);
         const filtered = mine.filter(visible);
         box.innerHTML = `
-          <div class="title">This Account</div>
+          <div class="title">This Account (${selAcc.email || selAcc.account_id})</div>
           ${
             filtered.length
-              ? filtered.map(rideRow).join("")
+              ? filtered.map((r) => rideRow(r, false)).join("")
               : mine.length
                 ? "<div class='empty'><div class='empty-title'>No rides match</div><div class='muted'>Try a different filter or search.</div></div>"
                 : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No ride activity for this connected account yet.</div></div>"
@@ -4633,7 +4633,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
           <div class="title">All Account Rides</div>
           ${
             filtered.length
-              ? filtered.map(rideRow).join("")
+              ? filtered.map((r) => rideRow(r, true)).join("")
               : allRides.length
                 ? "<div class='empty'><div class='empty-title'>No rides match</div><div class='muted'>Try a different filter or search.</div></div>"
                 : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No rides recorded across accounts yet.</div></div>"

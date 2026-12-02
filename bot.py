@@ -3660,50 +3660,50 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GBX Uber Pro</title>
+  <title>Uber Pro</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root[data-theme="dark"] {
-      --bg: #000000;
-      --card: #141414;
-      --card-2: #1e1e1e;
-      --field: #1e1e1e;
-      --text: #ffffff;
-      --muted: #9d9d9d;
-      --faint: #6f6f6f;
-      --border: #262626;
-      --accent: #06c167;
-      --accent-soft: rgba(6, 193, 103, 0.14);
-      --accent-ink: #03170b;
-      --success: #06c167;
-      --danger: #ff5a5f;
-      --amber: #f5a623;
-      --blue: #5b9dff;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --topbar-bg: rgba(0, 0, 0, 0.72);
-      --nav-bg: rgba(22, 22, 22, 0.85);
-      --glow: rgba(6, 193, 103, 0.16);
+      --bg: #0a0a0b;
+      --card: #141416;
+      --card-2: #1d1d20;
+      --field: #1d1d20;
+      --text: #f6f3ec;
+      --muted: #a9a49a;
+      --faint: #6f6c66;
+      --border: #2b2b2e;
+      --accent: #d4a94f;
+      --accent-soft: rgba(212, 169, 79, 0.14);
+      --accent-ink: #1a1405;
+      --success: #d4a94f;
+      --danger: #ff6b6b;
+      --amber: #e8a33d;
+      --blue: #7aa7ff;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      --topbar-bg: rgba(10, 10, 11, 0.78);
+      --nav-bg: rgba(20, 20, 22, 0.88);
+      --glow: rgba(212, 169, 79, 0.10);
     }
     :root[data-theme="light"] {
-      --bg: #f2f2f0;
+      --bg: #f6f4ef;
       --card: #ffffff;
-      --card-2: #f4f4f2;
-      --field: #f4f4f2;
-      --text: #0a0a0a;
-      --muted: #6e6e6e;
-      --faint: #9a9a9a;
-      --border: #e7e7e4;
-      --accent: #06a94e;
-      --accent-soft: rgba(6, 169, 78, 0.12);
+      --card-2: #f1eee7;
+      --field: #f1eee7;
+      --text: #16130f;
+      --muted: #6e6a60;
+      --faint: #9a958a;
+      --border: #e6e1d6;
+      --accent: #a97f2e;
+      --accent-soft: rgba(169, 127, 46, 0.12);
       --accent-ink: #ffffff;
-      --success: #06a94e;
+      --success: #a97f2e;
       --danger: #e5484d;
       --amber: #b7791f;
       --blue: #2563eb;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
-      --topbar-bg: rgba(255, 255, 255, 0.82);
-      --nav-bg: rgba(255, 255, 255, 0.88);
-      --glow: rgba(6, 169, 78, 0.10);
+      --shadow: 0 14px 34px rgba(20, 16, 8, 0.10);
+      --topbar-bg: rgba(255, 255, 255, 0.85);
+      --nav-bg: rgba(255, 255, 255, 0.90);
+      --glow: rgba(169, 127, 46, 0.08);
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -3754,8 +3754,8 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: linear-gradient(145deg, #e3bc67, #c79a3e);
+      color: #1a1405;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3843,7 +3843,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-green { background: var(--accent); color: var(--accent-ink); }
+    .btn-gold { background: var(--accent); color: var(--accent-ink); }
     .btn-red { background: var(--danger); color: #fff; }
     .btn-ghost {
       background: var(--card-2);
@@ -3855,27 +3855,27 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       width: 100%;
       padding: 15px 16px;
       border-radius: 16px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: linear-gradient(145deg, #e3bc67, #c79a3e);
+      color: #1a1405;
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.1px;
       box-shadow: 0 8px 22px var(--accent-soft);
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     /* ---------- Layout & cards ---------- */
     .container {
-      padding: 18px 16px 8px;
+      padding: 20px 18px 8px;
       max-width: 560px;
       margin: 0 auto;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 14px;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     .hero {
@@ -3886,20 +3886,20 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     .eyebrow {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 8px;
     }
     .hero-title {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.7px;
       line-height: 1.15;
       margin: 0 0 6px 0;
     }
     .title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; margin: 0 0 10px 0; }
-    .muted { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .muted { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
     .acc-item {
       display: flex;
       align-items: center;
@@ -3933,7 +3933,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     .avatar-lg { width: 64px; height: 64px; font-size: 24px; }
 
     /* ---------- Route inputs ---------- */
-    .route { margin-top: 16px; }
+    .route { margin-top: 18px; }
     .route-row {
       display: flex;
       align-items: center;
@@ -3984,9 +3984,79 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--faint);
-      margin: 14px 0 6px 2px;
+      margin: 16px 0 6px 2px;
     }
     .field-label:first-child { margin-top: 0; }
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 0 24px;
+    }
+    .qp-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .qp-chip:active { transform: scale(0.94); color: var(--accent); border-color: var(--accent); }
+    .swap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 0 5px;
+    }
+    .swap-row .route-line { height: 22px; }
+    .swap-btn {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .swap-btn:active { transform: scale(0.9); }
+    .swap-btn svg { width: 15px; height: 15px; }
+
+    /* ---------- Quick actions ---------- */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 6px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .action-btn:active { transform: scale(0.96); }
+    .action-btn svg { width: 20px; height: 20px; color: var(--accent); }
 
     /* ---------- Ride rows & chips ---------- */
     .ride-route {
@@ -4014,9 +4084,9 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       white-space: nowrap;
     }
     .chip-done { background: var(--accent-soft); color: var(--accent); }
-    .chip-pending { background: rgba(245, 166, 35, 0.14); color: var(--amber); }
-    .chip-progress { background: rgba(91, 157, 255, 0.14); color: var(--blue); }
-    .chip-cancel { background: rgba(255, 90, 95, 0.14); color: var(--danger); }
+    .chip-pending { background: rgba(232, 163, 61, 0.14); color: var(--amber); }
+    .chip-progress { background: rgba(122, 167, 255, 0.14); color: var(--blue); }
+    .chip-cancel { background: rgba(255, 107, 107, 0.14); color: var(--danger); }
     .empty {
       text-align: center;
       padding: 28px 14px 22px;
@@ -4054,6 +4124,35 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
 
+    /* ---------- Filter chips & search ---------- */
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+    .search-input { margin-bottom: 12px; }
+
     /* ---------- Modal ---------- */
     .modal-backdrop {
       display: none;
@@ -4088,15 +4187,6 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     }
     .kv span { color: var(--muted); }
     .kv strong { font-weight: 700; text-align: right; word-break: break-all; }
-    .wallet-box {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .balance-big { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin-top: 2px; }
 
     /* ---------- Bottom nav ---------- */
     .bottom-nav {
@@ -4144,7 +4234,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
   <div class="topbar">
     <div class="brand">
       <span class="brand-mark">U</span>
-      <span class="brand-name">GBX <span>Uber Pro</span></span>
+      <span class="brand-name">Uber <span>Pro</span></span>
     </div>
     <div class="top-controls">
       <span id="topAccountBadge" class="pill">No Account</span>
@@ -4160,28 +4250,60 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     <!-- TAB 1: UBER -->
     <section id="tab-uber">
       <div class="card hero">
-        <div class="eyebrow">GBX &middot; Uber Pro</div>
-        <div class="hero-title">Uber Ride Workspace</div>
-        <div class="muted">Active Account: <strong id="uberActiveAccountText">No Account</strong></div>
+        <div class="eyebrow">Uber Pro</div>
+        <div class="hero-title">Plan your ride</div>
+        <div class="muted">Active account: <strong id="uberActiveAccountText">No Account</strong></div>
         <div class="route">
           <div class="field-label">Pickup</div>
           <div class="route-row">
             <span class="route-dot pick"></span>
             <input id="pickupInput" type="text" placeholder="Pickup location" autocomplete="off" />
           </div>
-          <div class="route-line"></div>
+          <div class="quick-chips">
+            <button type="button" class="qp-chip" onclick="fillLocation('pickup', 'Home')">Home</button>
+            <button type="button" class="qp-chip" onclick="fillLocation('pickup', 'Work')">Work</button>
+            <button type="button" class="qp-chip" onclick="fillLocation('pickup', 'Airport')">Airport</button>
+          </div>
+          <div class="swap-row">
+            <span class="route-line"></span>
+            <button id="swapRouteBtn" class="swap-btn" onclick="swapLocations()" aria-label="Swap pickup and drop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="M7 17l-3-3"/><path d="M7 17l3-3"/><path d="M17 20V7"/><path d="M17 7l-3 3"/><path d="M17 7l3 3"/></svg>
+            </button>
+          </div>
           <div class="field-label">Drop-off</div>
           <div class="route-row">
             <span class="route-dot drop"></span>
             <input id="dropInput" type="text" placeholder="Drop location" autocomplete="off" />
           </div>
+          <div class="quick-chips">
+            <button type="button" class="qp-chip" onclick="fillLocation('drop', 'Home')">Home</button>
+            <button type="button" class="qp-chip" onclick="fillLocation('drop', 'Work')">Work</button>
+            <button type="button" class="qp-chip" onclick="fillLocation('drop', 'Airport')">Airport</button>
+          </div>
         </div>
-        <button id="saveRideDraft" class="btn btn-primary" onclick="saveRideDraft()">Sync Ride State with Bot</button>
+        <button id="saveRideDraft" class="btn btn-primary" onclick="saveRideDraft()">Sync Ride with Bot</button>
         <div id="rideActionResult" class="muted" style="margin-top: 10px;"></div>
       </div>
       <div class="card">
+        <div class="title">Quick actions</div>
+        <div class="actions-grid">
+          <button id="refreshBtn" class="action-btn" onclick="refreshState()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+            Refresh
+          </button>
+          <button id="clearRideDraftBtn" class="action-btn" onclick="clearRideDraft()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+            Clear draft
+          </button>
+          <a id="openBotLink" class="action-btn" href="https://t.me/UberProAi_bot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Open bot
+          </a>
+        </div>
+      </div>
+      <div class="card">
         <div class="title">How it works</div>
-        <div class="muted">Set your pickup &amp; drop, sync with the bot, and your ride draft is saved to Firebase under <strong>uber/</strong>. Switch between saved Uber accounts anytime from the Account tab.</div>
+        <div class="muted">Set your pickup &amp; drop, tap Sync, and the bot takes it from there. Switch between your saved Uber accounts anytime from the Account tab.</div>
       </div>
     </section>
 
@@ -4190,6 +4312,14 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       <div class="subtabs">
         <button id="subtab-this" class="subtab-btn active" onclick="switchRideSubtab('this')">This Account</button>
         <button id="subtab-all" class="subtab-btn" onclick="switchRideSubtab('all')">All Account</button>
+      </div>
+      <input id="rideSearchInput" class="search-input" type="text" placeholder="Search rides by place..." autocomplete="off" oninput="renderRides()" />
+      <div id="rideFilterChips" class="filter-chips">
+        <button class="filter-chip active" data-filter="all" onclick="setRideFilter('all')">All</button>
+        <button class="filter-chip" data-filter="completed" onclick="setRideFilter('completed')">Completed</button>
+        <button class="filter-chip" data-filter="pending" onclick="setRideFilter('pending')">Pending</button>
+        <button class="filter-chip" data-filter="progress" onclick="setRideFilter('progress')">In progress</button>
+        <button class="filter-chip" data-filter="cancelled" onclick="setRideFilter('cancelled')">Cancelled</button>
       </div>
       <div id="rideListBox" class="card">
         <div class="title">Ride Status</div>
@@ -4200,11 +4330,11 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     <!-- TAB 3: ACCOUNT -->
     <section id="tab-account" class="hidden">
       <div class="card">
-        <div class="title">Telegram Profile</div>
-        <div id="tgProfileBox" class="muted">Loading Telegram profile...</div>
+        <div class="title">Your profile</div>
+        <div id="tgProfileBox" class="muted">Loading profile...</div>
       </div>
       <div class="card">
-        <div class="title">Your Account</div>
+        <div class="title">Your accounts</div>
         <div id="yourAccountsBox" class="muted">Loading saved accounts...</div>
       </div>
     </section>
@@ -4214,7 +4344,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
   <div id="uberProfileModal" class="modal-backdrop" onclick="closeUberProfile(event)">
     <div class="card modal-card" onclick="event.stopPropagation()">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div class="title" style="margin: 0;">Uber Account Profile</div>
+        <div class="title" style="margin: 0;">Account</div>
         <button class="btn btn-red" onclick="closeUberProfile()">Close</button>
       </div>
       <div id="uberProfileBody" class="muted" style="margin-top: 10px;"></div>
@@ -4251,6 +4381,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       mini_web_theme: "dark"
     };
     let currentRideSubtab = "this";
+    let currentRideFilter = "all";
 
     function applyTheme(theme) {
       const t = theme === "light" ? "light" : "dark";
@@ -4261,7 +4392,9 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     async function toggleTheme() {
       const nextTheme = APP_STATE.mini_web_theme === "dark" ? "light" : "dark";
       applyTheme(nextTheme);
-      await apiCall("/api/miniweb/theme", { theme: nextTheme });
+      try {
+        await apiCall("/api/miniweb/theme", { theme: nextTheme });
+      } catch (e) {}
     }
 
     function getInitData() {
@@ -4293,40 +4426,95 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       renderRides();
     }
 
+    function setRideFilter(f) {
+      currentRideFilter = f;
+      const chips = document.querySelectorAll("#rideFilterChips .filter-chip");
+      chips.forEach(function (c) {
+        c.classList.toggle("active", c.getAttribute("data-filter") === f);
+      });
+      renderRides();
+    }
+
     function initialsOf(name) {
       const parts = String(name || "").trim().split(" ").filter(Boolean);
       const ini = (parts[0] ? parts[0][0] : "") + (parts[1] ? parts[1][0] : "");
       return (ini || "U").toUpperCase();
     }
 
+    function displayNameOf(acc) {
+      const a = acc || {};
+      const person = ((a.first_name || "") + " " + (a.last_name || "")).trim();
+      if (person) return person;
+      const name = String(a.account_name || "");
+      if (name && name.indexOf(String.fromCharCode(64)) === -1) return name;
+      return "Uber Account";
+    }
+
+    function maskedLabelOf(acc) {
+      const id = String((acc && acc.account_id) || "");
+      return id.length >= 4 ? "•••• " + id.slice(-4) : "••••";
+    }
+
+    function statusKey(status) {
+      const s = String(status || "").toLowerCase();
+      if (s.indexOf("complet") !== -1 || s.indexOf("done") !== -1) return "completed";
+      if (s.indexOf("cancel") !== -1) return "cancelled";
+      if (s.indexOf("progress") !== -1 || s.indexOf("ongoing") !== -1 || s.indexOf("arriv") !== -1 || s.indexOf("schedul") !== -1 || s.indexOf("trip") !== -1) return "progress";
+      return "pending";
+    }
+
     function statusChip(status) {
       const label = status || "Pending";
-      const s = String(label).toLowerCase();
-      const cls = s.indexOf("complet") !== -1 || s.indexOf("done") !== -1 ? "chip-done"
-        : s.indexOf("cancel") !== -1 ? "chip-cancel"
-        : s.indexOf("progress") !== -1 || s.indexOf("ongoing") !== -1 || s.indexOf("arriv") !== -1 || s.indexOf("schedul") !== -1 || s.indexOf("trip") !== -1 ? "chip-progress"
+      const cls = statusKey(label) === "completed" ? "chip-done"
+        : statusKey(label) === "cancelled" ? "chip-cancel"
+        : statusKey(label) === "progress" ? "chip-progress"
         : "chip-pending";
       return '<span class="chip ' + cls + '">' + label + "</span>";
+    }
+
+    function swapLocations() {
+      const p = document.getElementById("pickupInput");
+      const d = document.getElementById("dropInput");
+      const tmp = p.value;
+      p.value = d.value;
+      d.value = tmp;
+    }
+
+    function fillLocation(which, value) {
+      const el = document.getElementById(which === "drop" ? "dropInput" : "pickupInput");
+      el.value = value;
+      el.focus();
+    }
+
+    function clearRideDraft() {
+      document.getElementById("pickupInput").value = "";
+      document.getElementById("dropInput").value = "";
+      document.getElementById("rideActionResult").textContent = "Draft cleared.";
+    }
+
+    async function refreshState() {
+      const out = document.getElementById("rideActionResult");
+      try {
+        await loadBootstrap();
+        out.textContent = "Refreshed.";
+      } catch (e) {
+        out.textContent = "Could not refresh right now.";
+      }
     }
 
     function openUberProfile() {
       const acc = APP_STATE.selected_account;
       if (!acc) return;
-      const fullName = ((acc.first_name || "") + " " + (acc.last_name || "")).trim() || acc.account_name || "Uber User";
-      const balance = acc.wallet_balance || "₹0.00";
+      const name = displayNameOf(acc);
       document.getElementById("uberProfileBody").innerHTML = `
         <div class="profile-head">
-          <div class="avatar avatar-lg">${initialsOf(fullName)}</div>
+          <div class="avatar avatar-lg">${initialsOf(name)}</div>
           <div>
-            <div class="profile-name">${fullName}</div>
-            <div class="muted">${acc.email || "-"}</div>
+            <div class="profile-name">${name}</div>
+            <div class="muted">${maskedLabelOf(acc)}</div>
           </div>
         </div>
-        <div class="kv"><span>Account ID</span><strong>${acc.account_id || "-"}</strong></div>
-        <div class="wallet-box">
-          <div class="muted">Wallet balance</div>
-          <div class="balance-big">${balance}</div>
-        </div>
+        <div class="kv"><span>Status</span><strong>Active</strong></div>
       `;
       document.getElementById("uberProfileModal").classList.add("open");
     }
@@ -4342,7 +4530,7 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       const activeText = document.getElementById("uberActiveAccountText");
 
       if (acc) {
-        const label = acc.account_name || acc.email || acc.account_id;
+        const label = displayNameOf(acc);
         badge.textContent = label;
         activeText.textContent = label;
         profileBtn.disabled = false;
@@ -4355,12 +4543,15 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
 
     function renderAccountTab() {
       const u = APP_STATE.telegram_user || {};
+      const name = ((u.first_name || "") + " " + (u.last_name || "")).trim() || "Telegram User";
       document.getElementById("tgProfileBox").innerHTML = `
-        <div class="kv"><span>User ID</span><strong>${u.id || "-"}</strong></div>
-        <div class="kv"><span>Username</span><strong>${u.username ? "@" + u.username : "-"}</strong></div>
-        <div class="kv"><span>First Name</span><strong>${u.first_name || "-"}</strong></div>
-        <div class="kv"><span>Last Name</span><strong>${u.last_name || "-"}</strong></div>
-        <div class="kv"><span>Language</span><strong>${u.language_code || "-"}</strong></div>
+        <div class="profile-head" style="margin: 0;">
+          <div class="avatar avatar-lg">${initialsOf(name)}</div>
+          <div>
+            <div class="profile-name">${name}</div>
+            <div class="muted">Signed in with Telegram</div>
+          </div>
+        </div>
       `;
 
       const list = APP_STATE.active_accounts || [];
@@ -4374,15 +4565,15 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
       box.innerHTML = list
         .map((acc) => {
           const isCurrent = acc.account_id === selId;
-          const name = acc.account_name || acc.email || acc.account_id;
+          const name = displayNameOf(acc);
           return `
             <div class="acc-item">
               <div class="avatar ${isCurrent ? "" : "avatar-dim"}">${initialsOf(name)}</div>
               <div style="flex: 1; min-width: 0;">
                 <div class="acc-name">${name}</div>
-                <div class="muted">${acc.email || ""}</div>
+                <div class="muted">${maskedLabelOf(acc)}</div>
               </div>
-              <button class="btn ${isCurrent ? "btn-green" : "btn-blue"}" onclick="selectAccount('${acc.account_id}')">
+              <button class="btn ${isCurrent ? "btn-gold" : "btn-blue"}" onclick="selectAccount('${acc.account_id}')">
                 ${isCurrent ? "Active" : "Switch"}
               </button>
             </div>
@@ -4391,56 +4582,61 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
         .join("");
     }
 
+    function rideRow(r) {
+      return `
+        <div class="acc-item">
+          <div style="flex: 1; min-width: 0;">
+            <div class="ride-route"><span class="dot dot-pick"></span><span>${r.pickup || "-"}</span><span class="route-arrow">&rarr;</span><span class="dot dot-drop"></span><span>${r.drop || "-"}</span></div>
+            <div class="muted ride-meta">Ride ${r.ride_id || "-"}</div>
+          </div>
+          ${statusChip(r.status)}
+        </div>
+      `;
+    }
+
     function renderRides() {
       const box = document.getElementById("rideListBox");
       const allRides = APP_STATE.ride_history || [];
       const selAcc = APP_STATE.selected_account;
+      const searchEl = document.getElementById("rideSearchInput");
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+
+      function visible(r) {
+        if (currentRideFilter !== "all" && statusKey(r.status) !== currentRideFilter) return false;
+        if (q) {
+          const hay = ((r.pickup || "") + " " + (r.drop || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
 
       if (currentRideSubtab === "this") {
         if (!selAcc) {
           box.innerHTML = "<div class='title'>This Account</div><div class='empty'><div class='empty-title'>No Account connected.</div><div class='muted'>Connect an Uber account from the bot first.</div></div>";
           return;
         }
-        const filtered = allRides.filter((r) => r.account_id === selAcc.account_id);
+        const mine = allRides.filter((r) => r.account_id === selAcc.account_id);
+        const filtered = mine.filter(visible);
         box.innerHTML = `
-          <div class="title">This Account (${selAcc.email || selAcc.account_id})</div>
+          <div class="title">This Account</div>
           ${
             filtered.length
-              ? filtered
-                  .map(
-                    (r) => `
-                  <div class="acc-item">
-                    <div style="flex: 1; min-width: 0;">
-                      <div class="ride-route"><span class="dot dot-pick"></span><span>${r.pickup || "-"}</span><span class="route-arrow">&rarr;</span><span class="dot dot-drop"></span><span>${r.drop || "-"}</span></div>
-                      <div class="muted ride-meta">Ride ${r.ride_id || "-"}</div>
-                    </div>
-                    ${statusChip(r.status)}
-                  </div>
-                `
-                  )
-                  .join("")
-              : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No ride activity for this connected account yet.</div></div>"
+              ? filtered.map(rideRow).join("")
+              : mine.length
+                ? "<div class='empty'><div class='empty-title'>No rides match</div><div class='muted'>Try a different filter or search.</div></div>"
+                : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No ride activity for this connected account yet.</div></div>"
           }
         `;
       } else {
+        const filtered = allRides.filter(visible);
         box.innerHTML = `
           <div class="title">All Account Rides</div>
           ${
-            allRides.length
-              ? allRides
-                  .map(
-                    (r) => `
-                  <div class="acc-item">
-                    <div style="flex: 1; min-width: 0;">
-                      <div class="ride-route"><span class="dot dot-pick"></span><span>${r.pickup || "-"}</span><span class="route-arrow">&rarr;</span><span class="dot dot-drop"></span><span>${r.drop || "-"}</span></div>
-                      <div class="muted ride-meta">Ride ${r.ride_id || "-"} &middot; ${r.account_id || "-"}${r.email ? " &middot; " + r.email : ""}</div>
-                    </div>
-                    ${statusChip(r.status)}
-                  </div>
-                `
-                  )
-                  .join("")
-              : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No rides recorded across accounts yet.</div></div>"
+            filtered.length
+              ? filtered.map(rideRow).join("")
+              : allRides.length
+                ? "<div class='empty'><div class='empty-title'>No rides match</div><div class='muted'>Try a different filter or search.</div></div>"
+                : "<div class='empty'><div class='empty-title'>No rides yet</div><div class='muted'>No rides recorded across accounts yet.</div></div>"
           }
         `;
       }
@@ -4454,24 +4650,30 @@ GBX_MINI_WEB_HTML = """<!DOCTYPE html>
     }
 
     async function selectAccount(accountId) {
-      const data = await apiCall("/api/miniweb/switch-account", { account_id: accountId });
-      if (data && data.ok && data.state) {
-        APP_STATE = data.state;
-        renderAll();
-      }
+      try {
+        const data = await apiCall("/api/miniweb/switch-account", { account_id: accountId });
+        if (data && data.ok && data.state) {
+          APP_STATE = data.state;
+          renderAll();
+        }
+      } catch (e) {}
     }
 
     async function saveRideDraft() {
       const pickup = document.getElementById("pickupInput").value.trim();
       const drop = document.getElementById("dropInput").value.trim();
-      const data = await apiCall("/api/miniweb/ride-sync", { pickup, drop });
       const out = document.getElementById("rideActionResult");
-      if (data && data.ok) {
-        if (data.state) APP_STATE = data.state;
-        renderAll();
-        out.textContent = "Synced with Bot & Firebase (uber/).";
-      } else {
-        out.textContent = (data && data.error) || "Unable to sync ride state.";
+      try {
+        const data = await apiCall("/api/miniweb/ride-sync", { pickup, drop });
+        if (data && data.ok) {
+          if (data.state) APP_STATE = data.state;
+          renderAll();
+          out.textContent = "Synced with the bot.";
+        } else {
+          out.textContent = (data && data.error) || "Unable to sync ride state.";
+        }
+      } catch (e) {
+        out.textContent = "Unable to sync ride state.";
       }
     }
 

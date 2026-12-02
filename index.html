@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBX Uber Pro</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #1a2444;
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --border: #26335c;
+      --accent: #3b82f6;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    :root[data-theme="light"] {
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --card-2: #eef3fb;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3f0;
+      --accent: #2563eb;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 82px 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.2px; }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-blue { background: var(--accent); }
+    .btn-green { background: var(--success); }
+    .btn-red { background: var(--danger); }
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .container { padding: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .title { font-size: 15px; font-weight: 700; margin: 0 0 8px 0; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .acc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .subtabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .subtab-btn {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    .nav-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .hidden { display: none; }
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+    .wallet-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">GBX Uber Pro</div>
+    <div class="top-controls">
+      <span id="topAccountBadge" class="pill">No Account</span>
+      <button id="themeToggleBtn" class="btn btn-ghost" onclick="toggleTheme()">Day / Night</button>
+      <button id="uberProfileBtn" class="btn btn-blue" onclick="openUberProfile()" disabled>Profile</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- TAB 1: UBER -->
+    <section id="tab-uber">
+      <div class="card">
+        <div class="title">Uber Ride Workspace</div>
+        <div class="muted">Active Account: <strong id="uberActiveAccountText">No Account</strong></div>
+        <input id="pickupInput" type="text" placeholder="Pickup location" />
+        <input id="dropInput" type="text" placeholder="Drop location" />
+        <button class="btn btn-green" onclick="saveRideDraft()">Sync Ride State with Bot</button>
+        <div id="rideActionResult" class="muted" style="margin-top: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY RIDE -->
+    <section id="tab-ride" class="hidden">
+      <div class="subtabs">
+        <button id="subtab-this" class="subtab-btn active" onclick="switchRideSubtab('this')">This Account</button>
+        <button id="subtab-all" class="subtab-btn" onclick="switchRideSubtab('all')">All Account</button>
+      </div>
+      <div id="rideListBox" class="card">
+        <div class="title">Ride Status</div>
+        <div class="muted">Loading ride records...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACCOUNT -->
+    <section id="tab-account" class="hidden">
+      <div class="card">
+        <div class="title">Telegram Profile</div>
+        <div id="tgProfileBox" class="muted">Loading Telegram profile...</div>
+      </div>
+      <div class="card">
+        <div class="title">Your Account</div>
+        <div id="yourAccountsBox" class="muted">Loading saved accounts...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- UBER ACCOUNT PROFILE MODAL -->
+  <div id="uberProfileModal" class="modal-backdrop" onclick="closeUberProfile(event)">
+    <div class="card" style="width: 100%; max-width: 420px;" onclick="event.stopPropagation()">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="title" style="margin: 0;">Uber Account Profile</div>
+        <button class="btn btn-red" onclick="closeUberProfile()">Close</button>
+      </div>
+      <div id="uberProfileBody" class="muted" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button id="nav-uber" class="nav-btn active" onclick="switchTab('uber')">Uber</button>
+    <button id="nav-ride" class="nav-btn" onclick="switchTab('ride')">My Ride</button>
+    <button id="nav-account" class="nav-btn" onclick="switchTab('account')">Account</button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    let APP_STATE = {
+      telegram_user: {},
+      active_accounts: [],
+      selected_account: null,
+      ride_history: [],
+      mini_web_theme: "dark"
+    };
+    let currentRideSubtab = "this";
+
+    function applyTheme(theme) {
+      const t = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      APP_STATE.mini_web_theme = t;
+    }
+
+    async function toggleTheme() {
+      const nextTheme = APP_STATE.mini_web_theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      await apiCall("/api/miniweb/theme", { theme: nextTheme });
+    }
+
+    function getInitData() {
+      return tg && tg.initData ? tg.initData : "";
+    }
+
+    async function apiCall(path, body = {}) {
+      const payload = Object.assign({}, body, { init_data: getInitData() });
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function switchTab(tabName) {
+      ["uber", "ride", "account"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
+      });
+      renderAll();
+    }
+
+    function switchRideSubtab(sub) {
+      currentRideSubtab = sub;
+      document.getElementById("subtab-this").classList.toggle("active", sub === "this");
+      document.getElementById("subtab-all").classList.toggle("active", sub === "all");
+      renderRides();
+    }
+
+    function openUberProfile() {
+      const acc = APP_STATE.selected_account;
+      if (!acc) return;
+      const fullName = ((acc.first_name || "") + " " + (acc.last_name || "")).trim() || acc.account_name || "Uber User";
+      const balance = acc.wallet_balance || "₹0.00";
+      document.getElementById("uberProfileBody").innerHTML = `
+        <div><strong>Name:</strong> ${fullName}</div>
+        <div style="margin-top: 6px;"><strong>Email:</strong> ${acc.email || "-"}</div>
+        <div style="margin-top: 6px;"><strong>Account ID:</strong> ${acc.account_id || "-"}</div>
+        <div class="wallet-box">
+          <div><strong>Wallet</strong></div>
+          <div style="margin-top: 4px;">Balance: <strong>${balance}</strong></div>
+        </div>
+      `;
+      document.getElementById("uberProfileModal").classList.add("open");
+    }
+
+    function closeUberProfile() {
+      document.getElementById("uberProfileModal").classList.remove("open");
+    }
+
+    function renderHeader() {
+      const acc = APP_STATE.selected_account;
+      const badge = document.getElementById("topAccountBadge");
+      const profileBtn = document.getElementById("uberProfileBtn");
+      const activeText = document.getElementById("uberActiveAccountText");
+
+      if (acc) {
+        const label = acc.account_name || acc.email || acc.account_id;
+        badge.textContent = label;
+        activeText.textContent = label;
+        profileBtn.disabled = false;
+      } else {
+        badge.textContent = "No Account";
+        activeText.textContent = "No Account";
+        profileBtn.disabled = true;
+      }
+    }
+
+    function renderAccountTab() {
+      const u = APP_STATE.telegram_user || {};
+      document.getElementById("tgProfileBox").innerHTML = `
+        <div><strong>User ID:</strong> ${u.id || "-"}</div>
+        <div><strong>Username:</strong> ${u.username ? "@" + u.username : "-"}</div>
+        <div><strong>First Name:</strong> ${u.first_name || "-"}</div>
+        <div><strong>Last Name:</strong> ${u.last_name || "-"}</div>
+        <div><strong>Language:</strong> ${u.language_code || "-"}</div>
+      `;
+
+      const list = APP_STATE.active_accounts || [];
+      const box = document.getElementById("yourAccountsBox");
+      if (!list.length) {
+        box.innerHTML = "<div class='muted'>No Account</div>";
+        return;
+      }
+
+      const selId = APP_STATE.selected_account ? APP_STATE.selected_account.account_id : null;
+      box.innerHTML = list
+        .map((acc) => {
+          const isCurrent = acc.account_id === selId;
+          const name = acc.account_name || acc.email || acc.account_id;
+          return `
+            <div class="acc-item">
+              <div>
+                <div><strong>${name}</strong></div>
+                <div class="muted">${acc.email || ""}</div>
+              </div>
+              <button class="btn ${isCurrent ? "btn-green" : "btn-blue"}" onclick="selectAccount('${acc.account_id}')">
+                ${isCurrent ? "Active" : "Switch"}
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderRides() {
+      const box = document.getElementById("rideListBox");
+      const allRides = APP_STATE.ride_history || [];
+      const selAcc = APP_STATE.selected_account;
+
+      if (currentRideSubtab === "this") {
+        if (!selAcc) {
+          box.innerHTML = "<div class='title'>This Account</div><div class='muted'>No Account connected.</div>";
+          return;
+        }
+        const filtered = allRides.filter((r) => r.account_id === selAcc.account_id);
+        box.innerHTML = `
+          <div class="title">This Account (${selAcc.email || selAcc.account_id})</div>
+          ${
+            filtered.length
+              ? filtered
+                  .map(
+                    (r) => `
+                  <div class="acc-item">
+                    <div>
+                      <div><strong>Ride:</strong> ${r.ride_id || "-"}</div>
+                      <div class="muted">Pickup: ${r.pickup || "-"} → Drop: ${r.drop || "-"}</div>
+                      <div class="muted">Status: ${r.status || "Pending"}</div>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")
+              : "<div class='muted'>No ride activity for this connected account yet.</div>"
+          }
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="title">All Account Rides</div>
+          ${
+            allRides.length
+              ? allRides
+                  .map(
+                    (r) => `
+                  <div class="acc-item">
+                    <div>
+                      <div><strong>Ride:</strong> ${r.ride_id || "-"}</div>
+                      <div class="muted">Account: ${r.account_id || "-"} | Email: ${r.email || "-"}</div>
+                      <div class="muted">Pickup: ${r.pickup || "-"} → Drop: ${r.drop || "-"}</div>
+                      <div class="muted">Status: ${r.status || "Pending"}</div>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")
+              : "<div class='muted'>No rides recorded across accounts yet.</div>"
+          }
+        `;
+      }
+    }
+
+    function renderAll() {
+      applyTheme(APP_STATE.mini_web_theme);
+      renderHeader();
+      renderAccountTab();
+      renderRides();
+    }
+
+    async function selectAccount(accountId) {
+      const data = await apiCall("/api/miniweb/switch-account", { account_id: accountId });
+      if (data && data.ok && data.state) {
+        APP_STATE = data.state;
+        renderAll();
+      }
+    }
+
+    async function saveRideDraft() {
+      const pickup = document.getElementById("pickupInput").value.trim();
+      const drop = document.getElementById("dropInput").value.trim();
+      const data = await apiCall("/api/miniweb/ride-sync", { pickup, drop });
+      const out = document.getElementById("rideActionResult");
+      if (data && data.ok) {
+        if (data.state) APP_STATE = data.state;
+        renderAll();
+        out.textContent = "Synced with Bot & Firebase (uber/).";
+      } else {
+        out.textContent = (data && data.error) || "Unable to sync ride state.";
+      }
+    }
+
+    async function loadBootstrap() {
+      const params = new URLSearchParams(window.location.search);
+      const qAcc = params.get("account_id") || "";
+      const qTab = params.get("tab") || "uber";
+      const data = await apiCall("/api/miniweb/bootstrap", { account_id: qAcc });
+      if (data && data.ok && data.state) {
+        APP_STATE = data.state;
+      } else if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        APP_STATE.telegram_user = tg.initDataUnsafe.user;
+      }
+      renderAll();
+      if (["uber", "ride", "account"].includes(qTab)) {
+        switchTab(qTab);
+      }
+    }
+
+    loadBootstrap();
+  </script>
+</body>
+</html>
